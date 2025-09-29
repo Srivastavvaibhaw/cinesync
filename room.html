@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineSync Room</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/room.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+      
+</head>
+<body>
+    <!-- Room Header -->
+    <header class="room-header">
+        <div class="header-left">
+            <div class="room-info">
+                <h1 id="roomTitle">Movie Room</h1>
+                <div class="room-details">
+                    <span class="room-code">Code: <strong id="roomCode">ABC123</strong></span>
+                    <span class="participant-count">
+                        <i class="fas fa-users"></i>
+                        <span id="participantCount">1</span> watching
+                    </span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="header-center">
+            <div class="host-controls" id="hostControls" style="display: none;">
+                <button class="control-btn" id="startSharingBtn">
+                    <i class="fas fa-share-square"></i>
+                    Start Sharing
+                </button>
+                <button class="control-btn active" id="stopSharingBtn" style="display: none;">
+                    <i class="fas fa-stop"></i>
+                    Stop Sharing
+                </button>
+                <button class="control-btn" id="muteBtn">
+                    <i class="fas fa-microphone"></i>
+                </button>
+            </div>
+            
+            <!-- Camera Controls for All Users -->
+            <div class="camera-controls">
+                <button class="control-btn" id="toggleCameraBtn">
+                    <i class="fas fa-video"></i>
+                    <span class="btn-text">Camera Off</span>
+                </button>
+                <button class="control-btn active" id="toggleMicBtn">
+                    <i class="fas fa-microphone"></i>
+                    <span class="btn-text">Mic On</span>
+                </button>
+            </div>
+            
+            <div class="connection-status">
+                <div class="status-indicator" id="connectionStatus">
+                    <div class="status-dot"></div>
+                    <span>Connecting...</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="header-right">
+            <button class="btn btn-outline btn-sm" id="toggleCameraSidebar">
+                <i class="fas fa-camera"></i>
+                <span id="cameraCount">0</span>
+            </button>
+            <button class="btn btn-outline btn-sm" id="inviteBtn">
+                <i class="fas fa-user-plus"></i>
+                Invite
+            </button>
+            <button class="btn btn-danger btn-sm" id="leaveRoomBtn">
+                <i class="fas fa-door-open"></i>
+                Leave
+            </button>
+        </div>
+    </header>
+
+    <!-- Top Camera Bar (Google Meet Style) -->
+    <div class="top-camera-bar" id="topCameraBar" style="display: none;">
+        <div class="camera-bar-container">
+            <!-- Camera Tiles Container -->
+            <div class="camera-tiles-container" id="cameraTilesContainer">
+                <div class="camera-tiles-scroll" id="cameraTilesScroll">
+                    <!-- Camera tiles will be added here dynamically -->
+                </div>
+                
+                <!-- Navigation Arrows -->
+                <button class="nav-arrow nav-left" id="navLeft" style="display: none;">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="nav-arrow nav-right" id="navRight" style="display: none;">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+            
+            <!-- Camera Bar Controls -->
+            <div class="camera-bar-controls">
+                <div class="camera-info">
+                    <span id="visibleCameraCount">0</span> / <span id="totalCameraCount">0</span>
+                </div>
+                
+                <div class="bar-actions">
+                    <button class="bar-btn" id="viewAllCamerasBtn" title="View All Cameras">
+                        <i class="fas fa-th"></i>
+                        <span class="more-count" id="moreCount" style="display: none;">+5</span>
+                    </button>
+                    <button class="bar-btn" id="minimizeCameraBar" title="Minimize">
+                        <i class="fas fa-minus"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Room Content -->
+    <main class="room-main">
+        <!-- Video/Screen Sharing Area -->
+        <section class="video-section">
+            <div class="video-container">
+                <video id="screenView" autoplay playsinline muted></video>
+                <div id="noVideoState" class="no-video-state">
+                    <div class="no-video-content">
+                        <i class="fas fa-film"></i>
+                        <h3>Waiting for movie to start</h3>
+                        <p id="waitingMessage">The host will start sharing their screen soon...</p>
+                    </div>
+                </div>
+                
+                <!-- Video Controls Overlay -->
+                <div class="video-controls" id="videoControls" style="display: none;">
+                    <div class="controls-group">
+                        <button class="video-btn" id="playPauseBtn">
+                            <i class="fas fa-play"></i>
+                        </button>
+                        <div class="volume-control">
+                            <button class="video-btn" id="volumeBtn">
+                                <i class="fas fa-volume-up"></i>
+                            </button>
+                            <input type="range" id="volumeSlider" min="0" max="100" value="80" class="volume-slider">
+                        </div>
+                        <div class="time-display">
+                            <span id="currentTime">00:00</span>
+                            <span>/</span>
+                            <span id="duration">00:00</span>
+                        </div>
+                    </div>
+                    <button class="video-btn fullscreen-btn" id="fullscreenBtn">
+                        <i class="fas fa-expand"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Camera Grid Overlay (when cameras are active) -->
+            <div class="camera-grid" id="cameraGrid" style="display: none;">
+                <!-- Camera feeds will be added here dynamically -->
+            </div>
+        </section>
+
+        <!-- Camera Sidebar (toggleable) -->
+        <aside class="camera-sidebar" id="cameraSidebar" style="display: none;">
+            <div class="panel-header">
+                <h4>
+                    <i class="fas fa-camera"></i>
+                    Cameras (<span id="activeCameraCount">0</span>)
+                </h4>
+                <button class="toggle-btn" id="closeCameraSidebar">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="camera-feeds" id="cameraFeeds">
+                <!-- Camera feeds will be added here -->
+            </div>
+        </aside>
+
+        <!-- Chat Sidebar -->
+        <aside class="chat-sidebar">
+            <!-- Participants Panel -->
+            <div class="participants-panel">
+                <div class="panel-header">
+                    <h4>
+                        <i class="fas fa-users"></i>
+                        Participants
+                    </h4>
+                    <button class="toggle-btn" id="toggleParticipants">
+                        <i class="fas fa-chevron-up"></i>
+                    </button>
+                </div>
+                <div class="participants-list" id="participantsList">
+                    <!-- Participants will be added dynamically -->
+                </div>
+            </div>
+
+            <!-- Chat Panel -->
+            <div class="chat-panel">
+                <div class="panel-header">
+                    <h4>
+                        <i class="fas fa-comments"></i>
+                        Live Chat
+                    </h4>
+                    <div class="chat-options">
+                        <button class="icon-btn" id="emojiToggle">
+                            <i class="fas fa-smile"></i>
+                        </button>
+                        <button class="icon-btn" id="clearChatBtn">
+                            <i class="fas fa-trash-alt"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="chat-messages" id="chatMessages">
+                    <div class="system-message">
+                        <i class="fas fa-info-circle"></i>
+                        Welcome to the movie room! Messages are temporary and will be cleared when you leave.
+                    </div>
+                </div>
+
+                <div class="chat-input-container">
+                    <div class="emoji-picker" id="emojiPicker" style="display: none;">
+                        <div class="emoji-categories">
+                            <button class="emoji-category active" data-category="faces">😊</button>
+                            <button class="emoji-category" data-category="gestures">👍</button>
+                            <button class="emoji-category" data-category="objects">🎬</button>
+                            <button class="emoji-category" data-category="symbols">❤️</button>
+                        </div>
+                        <div class="emoji-grid" id="emojiGrid">
+                            <span class="emoji" data-emoji="😊">😊</span>
+                            <span class="emoji" data-emoji="😂">😂</span>
+                            <span class="emoji" data-emoji="😍">😍</span>
+                            <span class="emoji" data-emoji="😮">😮</span>
+                            <span class="emoji" data-emoji="😴">😴</span>
+                            <span class="emoji" data-emoji="🤔">🤔</span>
+                            <span class="emoji" data-emoji="👍">👍</span>
+                            <span class="emoji" data-emoji="👎">👎</span>
+                            <span class="emoji" data-emoji="❤️">❤️</span>
+                            <span class="emoji" data-emoji="🎬">🎬</span>
+                            <span class="emoji" data-emoji="🍿">🍿</span>
+                            <span class="emoji" data-emoji="🔥">🔥</span>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <input type="text" id="chatInput" placeholder="Type your message..." maxlength="500">
+                        <button class="send-btn" id="sendChatBtn">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <!-- Large User Camera Modal -->
+    <div id="largeCameraModal" class="modal large-user-modal">
+        <div class="modal-content large-user-content">
+            <div class="modal-header">
+                <h3 id="largeUserTitle">User's Camera</h3>
+                <button class="modal-close" id="closeLargeUserModal">&times;</button>
+            </div>
+            <div class="modal-body large-user-body">
+                <div class="large-user-video-container">
+                    <video id="largeUserVideo" autoplay playsinline></video>
+                    <div class="large-user-overlay">
+                        <div class="user-info-large">
+                            <div class="user-avatar-large" id="largeUserAvatar">U</div>
+                            <div class="user-details-large">
+                                <h4 id="largeUserName">User Name</h4>
+                                <div class="connection-quality">
+                                    <i class="fas fa-signal" id="connectionSignal"></i>
+                                    <span id="connectionText">Good connection</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="user-controls-large">
+                            <div class="status-indicators-large">
+                                <div class="status-item">
+                                    <i class="fas fa-video" id="largeUserVideoStatus"></i>
+                                    <span>Video</span>
+                                </div>
+                                <div class="status-item">
+                                    <i class="fas fa-microphone" id="largeUserMicStatus"></i>
+                                    <span>Audio</span>
+                                </div>
+                            </div>
+                            
+                            <div class="control-buttons-large">
+                                <button class="large-btn" id="muteUserAudioBtn" title="Mute Audio">
+                                    <i class="fas fa-volume-mute"></i>
+                                </button>
+                                <button class="large-btn" id="fullscreenUserBtn" title="Fullscreen">
+                                    <i class="fas fa-expand"></i>
+                                </button>
+                                <button class="large-btn" id="pinUserBtn" title="Pin User">
+                                    <i class="fas fa-thumbtack"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- All existing modals remain the same -->
+    <div id="cameraSettingsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Camera & Microphone Settings</h3>
+                <button class="modal-close" id="closeCameraSettings">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="camera-preview">
+                    <video id="cameraPreview" autoplay muted></video>
+                    <div class="preview-overlay">
+                        <button class="preview-btn" id="testCameraBtn">
+                            <i class="fas fa-video"></i>
+                            Test Camera
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="device-settings">
+                    <div class="setting-group">
+                        <label for="cameraSelect">Camera:</label>
+                        <select id="cameraSelect">
+                            <option value="">Select Camera</option>
+                        </select>
+                    </div>
+                    
+                    <div class="setting-group">
+                        <label for="microphoneSelect">Microphone:</label>
+                        <select id="microphoneSelect">
+                            <option value="">Select Microphone</option>
+                        </select>
+                    </div>
+                    
+                    <div class="setting-group">
+                        <label for="videoQuality">Video Quality:</label>
+                        <select id="videoQuality">
+                            <option value="480">480p (Standard)</option>
+                            <option value="720" selected>720p (HD)</option>
+                            <option value="1080">1080p (Full HD)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" id="cancelCameraSettings">Cancel</button>
+                <button class="btn btn-primary" id="saveCameraSettings">
+                    <i class="fas fa-check"></i>
+                    Apply Settings
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Other existing modals (joinRequestModal, inviteModal, leaveModal) -->
+    <div id="joinRequestModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>New Join Request</h3>
+            </div>
+            <div class="modal-body">
+                <div class="join-request-info">
+                    <div class="avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="request-details">
+                        <h4 id="requesterName">John Doe</h4>
+                        <p>wants to join your movie room</p>
+                        <div class="request-time">
+                            <i class="fas fa-clock"></i>
+                            <span id="requestTime">Just now</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-danger" id="declineRequest">
+                    <i class="fas fa-times"></i>
+                    Decline
+                </button>
+                <button class="btn btn-success" id="acceptRequest">
+                    <i class="fas fa-check"></i>
+                    Accept
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="inviteModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Invite Friends</h3>
+                <button class="modal-close" id="closeInviteModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="invite-options">
+                    <div class="invite-method">
+                        <h4>Share Room Code</h4>
+                        <div class="code-share">
+                            <input type="text" id="shareRoomCode" readonly>
+                            <button class="btn btn-primary" id="copyCodeBtn">
+                                <i class="fas fa-copy"></i>
+                                Copy
+                            </button>
+                        </div>
+                    </div>
+                    <div class="invite-method">
+                        <h4>Share Room Link</h4>
+                        <div class="link-share">
+                            <input type="text" id="shareRoomLink" readonly>
+                            <button class="btn btn-primary" id="copyLinkBtn">
+                                <i class="fas fa-copy"></i>
+                                Copy
+                            </button>
+                        </div>
+                    </div>
+                    <div class="social-share">
+                        <h4>Quick Share</h4>
+                        <div class="social-buttons">
+                            <button class="social-btn whatsapp" id="shareWhatsApp">
+                                <i class="fab fa-whatsapp"></i>
+                                WhatsApp
+                            </button>
+                            <button class="social-btn telegram" id="shareTelegram">
+                                <i class="fab fa-telegram"></i>
+                                Telegram
+                            </button>
+                            <button class="social-btn email" id="shareEmail">
+                                <i class="fas fa-envelope"></i>
+                                Email
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="leaveModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Leave Room?</h3>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to leave the movie room? Your chat messages will be cleared.</p>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" id="cancelLeave">Cancel</button>
+                <button class="btn btn-danger" id="confirmLeave">Leave Room</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="roomLoadingOverlay" class="loading-overlay">
+        <div class="spinner">
+            <div class="bounce1"></div>
+            <div class="bounce2"></div>
+            <div class="bounce3"></div>
+        </div>
+        <p id="loadingMessage">Connecting to room...</p>
+    </div>
+
+    <div id="toastContainer" class="toast-container"></div>
+
+
+    
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+
+<script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-app.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+
+  // Your web app's Firebase configuration
+  const firebaseConfig = {
+    apiKey: "AIzaSyC2_QNuA-MuZV1pUdTmPCJk4kNt4CP3I0E",
+    authDomain: "cinesync-93565.firebaseapp.com",
+    projectId: "cinesync-93565",
+    storageBucket: "cinesync-93565.firebasestorage.app",
+    messagingSenderId: "291291421519",
+    appId: "1:291291421519:web:58967f97b04e661d47833a"
+  };
+
+ // Initialize Firebase
+    firebase.initializeApp(firebaseConfig);
+    
+    // ✅ Attach the database object to the global window scope
+    window.db = firebase.database(); 
+    
+    // Add a quick check to console to confirm initialization
+    console.log("Firebase initialized and window.db set.");
+</script>
+
+
+    <script src="js/utils.js"></script>
+    <script src="js/websocket.js"></script>
+    <script src="js/room.js"></script>
+</body>
+</html>

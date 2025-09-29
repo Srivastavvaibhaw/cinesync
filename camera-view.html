@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineSync - Camera View</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/room.css">
+    <link rel="stylesheet" href="styles/camera-view.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+</head>
+<body class="camera-view-body">
+    <!-- Camera View Header -->
+    <header class="camera-view-header">
+        <div class="header-left">
+            <button class="back-btn" id="backToRoom">
+                <i class="fas fa-arrow-left"></i>
+                Back to Room
+            </button>
+            <div class="room-info">
+                <h2 id="cameraViewTitle">Camera View</h2>
+                <span class="room-code">Room: <strong id="cameraViewRoomCode">ABC123</strong></span>
+            </div>
+        </div>
+        
+        <div class="header-center">
+            <div class="view-controls">
+                <button class="view-btn active" id="gridViewBtn">
+                    <i class="fas fa-th"></i>
+                    Grid View
+                </button>
+                <button class="view-btn" id="speakerViewBtn">
+                    <i class="fas fa-user"></i>
+                    Speaker View
+                </button>
+            </div>
+        </div>
+        
+        <div class="header-right">
+            <div class="camera-controls">
+                <button class="control-btn" id="toggleCameraBtn">
+                    <i class="fas fa-video"></i>
+                </button>
+                <button class="control-btn active" id="toggleMicBtn">
+                    <i class="fas fa-microphone"></i>
+                </button>
+            </div>
+            <span class="active-cameras">
+                <i class="fas fa-camera"></i>
+                <span id="activeCamerasCount">0</span> cameras
+            </span>
+        </div>
+    </header>
+
+    <!-- Main Camera View -->
+    <main class="camera-view-main">
+        <!-- Grid View -->
+        <div class="camera-grid-container" id="cameraGridContainer">
+            <div class="camera-grid-view" id="cameraGridView">
+                <!-- Camera feeds will be added dynamically -->
+            </div>
+        </div>
+
+        <!-- Speaker View -->
+        <div class="speaker-view-container" id="speakerViewContainer" style="display: none;">
+            <!-- Main Speaker -->
+            <div class="main-speaker">
+                <video id="mainSpeakerVideo" autoplay></video>
+                <div class="speaker-info">
+                    <div class="speaker-details">
+                        <h3 id="mainSpeakerName">Speaker Name</h3>
+                        <div class="speaker-status">
+                            <i class="fas fa-microphone" id="mainSpeakerMic"></i>
+                            <i class="fas fa-video" id="mainSpeakerCam"></i>
+                        </div>
+                    </div>
+                    <div class="speaking-indicator">
+                        <div class="audio-waves">
+                            <div class="wave"></div>
+                            <div class="wave"></div>
+                            <div class="wave"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Participants Strip -->
+            <div class="participants-strip">
+                <div class="participants-scroll" id="participantsStrip">
+                    <!-- Small participant videos -->
+                </div>
+            </div>
+        </div>
+
+        <!-- No Cameras State -->
+        <div class="no-cameras-state" id="noCamerasState">
+            <div class="no-cameras-content">
+                <i class="fas fa-video-slash"></i>
+                <h3>No cameras active</h3>
+                <p>Turn on your camera or ask participants to join with video</p>
+                <button class="btn btn-primary" id="enableCameraBtn">
+                    <i class="fas fa-video"></i>
+                    Turn on Camera
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Large Camera Modal -->
+    <div id="largeCameraModal" class="modal camera-modal">
+        <div class="modal-content large-camera-modal">
+            <div class="modal-header">
+                <h3 id="largeCameraUserName">User's Camera</h3>
+                <button class="modal-close" id="closeLargeCameraModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="large-camera-view">
+                    <video id="largeCameraVideo" autoplay></video>
+                    <div class="camera-controls-overlay">
+                        <div class="camera-info">
+                            <h4 id="largeCameraDisplayName">User Name</h4>
+                            <div class="status-indicators">
+                                <i class="fas fa-video" id="largeCameraVideoStatus"></i>
+                                <i class="fas fa-microphone" id="largeCameraMicStatus"></i>
+                            </div>
+                        </div>
+                        <div class="camera-actions">
+                            <button class="action-btn" id="muteLargeCameraBtn" title="Mute Audio">
+                                <i class="fas fa-volume-mute"></i>
+                            </button>
+                            <button class="action-btn" id="pinLargeCameraBtn" title="Pin as Main Speaker">
+                                <i class="fas fa-thumbtack"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="cameraLoadingOverlay" class="loading-overlay">
+        <div class="spinner">
+            <div class="bounce1"></div>
+            <div class="bounce2"></div>
+            <div class="bounce3"></div>
+        </div>
+        <p id="cameraLoadingMessage">Loading cameras...</p>
+    </div>
+
+    
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+
+<script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-app.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+
+  // Your web app's Firebase configuration
+  const firebaseConfig = {
+    apiKey: "AIzaSyC2_QNuA-MuZV1pUdTmPCJk4kNt4CP3I0E",
+    authDomain: "cinesync-93565.firebaseapp.com",
+    projectId: "cinesync-93565",
+    storageBucket: "cinesync-93565.firebasestorage.app",
+    messagingSenderId: "291291421519",
+    appId: "1:291291421519:web:58967f97b04e661d47833a"
+  };
+
+  
+  // Initialize Firebase
+    firebase.initializeApp(firebaseConfig);
+    
+    // ✅ Attach the database object to the global window scope
+    window.db = firebase.database(); 
+    
+    // Add a quick check to console to confirm initialization
+    console.log("Firebase initialized and window.db set.");
+    
+</script>
+
+
+    <!-- Scripts -->
+    <script src="js/utils.js"></script>
+    <script src="js/websocket.js"></script>
+    <script src="js/camera-view.js"></script>
+</body>
+</html>

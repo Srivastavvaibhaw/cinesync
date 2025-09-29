@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineSync - Watch Movies Together</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+   
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-film"></i>
+                <span>CineSync</span>
+            </div>
+            <nav class="nav-menu">
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#how-it-works" class="nav-link">How it Works</a>
+                <a href="#about" class="nav-link">About</a>
+            </nav>
+            <div class="nav-right">
+                <div class="developer-badge">
+                    <i class="fas fa-code"></i>
+                    <span>Made by <strong>Vaibhaw Srivastava</strong></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-background">
+            <div class="floating-elements">
+                <div class="floating-element"></div>
+                <div class="floating-element"></div>
+                <div class="floating-element"></div>
+                <div class="floating-element"></div>
+                <div class="floating-element"></div>
+            </div>
+        </div>
+        <div class="hero-content">
+            <h1 class="hero-title">
+                Watch Movies Together
+                <span class="gradient-text">Anywhere, Anytime</span>
+            </h1>
+            <p class="hero-subtitle">
+                Create instant movie rooms, schedule watch parties, or join friends for synchronized movie experiences with real-time chat.
+            </p>
+            <div class="hero-actions">
+                <button class="btn btn-primary btn-large" id="createInstantBtn">
+                    <i class="fas fa-play"></i>
+                    Start Instant Room
+                </button>
+                <button class="btn btn-secondary btn-large" id="joinRoomBtn">
+                    <i class="fas fa-users"></i>
+                    Join Room
+                </button>
+            </div>
+            <!-- Hero Stats -->
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-number">10K+</div>
+                    <div class="stat-label">Rooms Created</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">50K+</div>
+                    <div class="stat-label">Happy Users</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">1M+</div>
+                    <div class="stat-label">Movies Watched</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Options -->
+    <section class="main-options">
+        <div class="container">
+            <h2 class="section-title">Choose Your Experience</h2>
+            <div class="options-grid">
+                <!-- Instant Room Card -->
+                <div class="option-card instant-card" id="instantCard">
+                    <div class="card-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Instant Movie Room</h3>
+                    <p>Create a room immediately and start watching with friends right now.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> Start in seconds</li>
+                        <li><i class="fas fa-check"></i> Screen & audio sharing</li>
+                        <li><i class="fas fa-check"></i> Real-time chat</li>
+                        <li><i class="fas fa-check"></i> Up to 10 viewers</li>
+                    </ul>
+                    <button class="btn btn-primary btn-full">Create Instant Room</button>
+                </div>
+
+                <!-- Scheduled Room Card -->
+                <div class="option-card schedule-card" id="scheduleCard">
+                    <div class="card-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <h3>Schedule Movie Night</h3>
+                    <p>Plan your movie night in advance and invite friends with calendar integration.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> Set date & time</li>
+                        <li><i class="fas fa-check"></i> Send invitations</li>
+                        <li><i class="fas fa-check"></i> Reminder notifications</li>
+                        <li><i class="fas fa-check"></i> Movie pre-selection</li>
+                    </ul>
+                    <button class="btn btn-outline btn-full">Schedule Room</button>
+                </div>
+
+                <!-- Join Room Card -->
+                <div class="option-card join-card" id="joinCard">
+                    <div class="card-icon">
+                        <i class="fas fa-door-open"></i>
+                    </div>
+                    <h3>Join with Code</h3>
+                    <p>Have a room code? Enter it here to join an existing movie room.</p>
+                    <div class="join-input-group">
+                        <input type="text" id="roomCodeInput" placeholder="Enter room code..." maxlength="6">
+                        <button class="btn btn-primary" id="joinWithCodeBtn">
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                    <p class="join-help">Room codes are 6-character combinations (e.g., ABC123)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <h2 class="section-title">Powerful Features</h2>
+            <p class="section-subtitle">Everything you need for the perfect movie watching experience</p>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-desktop"></i>
+                    </div>
+                    <h4>HD Screen Sharing</h4>
+                    <p>Share your screen in high definition with smooth playback synchronization and crystal clear video quality.</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-volume-up"></i>
+                    </div>
+                    <h4>Crystal Clear Audio</h4>
+                    <p>System audio sharing ensures everyone hears the movie perfectly with synchronized sound across all devices.</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h4>Live Chat</h4>
+                    <p>React and chat with friends in real-time during the movie with emoji support and instant messaging.</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <h4>Host Control</h4>
+                    <p>Room creators can accept or decline join requests for privacy and complete control over their movie room.</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h4>Cross Platform</h4>
+                    <p>Works seamlessly across desktop, tablet, and mobile devices with responsive design for all screen sizes.</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <h4>No Sign Up Required</h4>
+                    <p>Start watching immediately without creating accounts, downloads, or installations. Just click and start!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="how-it-works">
+        <div class="container">
+            <h2 class="section-title">How It Works</h2>
+            <p class="section-subtitle">Get started in just three simple steps</p>
+            
+            <div class="steps-container">
+                <!-- Step 1 -->
+                <div class="step-item">
+                    <div class="step-visual">
+                        <div class="step-number">01</div>
+                        <div class="step-icon">
+                            <i class="fas fa-plus-circle"></i>
+                        </div>
+                    </div>
+                    <div class="step-content">
+                        <h3>Create or Join Room</h3>
+                        <p>Click "Start Instant Room" to create a new movie room instantly, or enter a 6-character room code to join an existing one. No registration, downloads, or complex setup required!</p>
+                        <ul class="step-features">
+                            <li><i class="fas fa-check"></i> Generate unique room code automatically</li>
+                            <li><i class="fas fa-check"></i> Set privacy preferences (private/public)</li>
+                            <li><i class="fas fa-check"></i> Choose your display name</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="step-connector"></div>
+
+                <!-- Step 2 -->
+                <div class="step-item step-reverse">
+                    <div class="step-visual">
+                        <div class="step-number">02</div>
+                        <div class="step-icon">
+                            <i class="fas fa-share-square"></i>
+                        </div>
+                    </div>
+                    <div class="step-content">
+                        <h3>Share Your Screen & Audio</h3>
+                        <p>As the host, start screen sharing with high-quality video and crystal clear system audio. Guests receive approval notifications and join the synchronized viewing experience seamlessly.</p>
+                        <ul class="step-features">
+                            <li><i class="fas fa-check"></i> HD screen capture with system audio</li>
+                            <li><i class="fas fa-check"></i> Approve or decline join requests</li>
+                            <li><i class="fas fa-check"></i> Real-time synchronization for all viewers</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="step-connector"></div>
+
+                <!-- Step 3 -->
+                <div class="step-item">
+                    <div class="step-visual">
+                        <div class="step-number">03</div>
+                        <div class="step-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                    </div>
+                    <div class="step-content">
+                        <h3>Watch & Chat Together</h3>
+                        <p>Enjoy perfectly synchronized movie viewing with real-time chat, emoji reactions, and seamless audio-video streaming. Create memories together, no matter the distance!</p>
+                        <ul class="step-features">
+                            <li><i class="fas fa-check"></i> Live chat with emoji support</li>
+                            <li><i class="fas fa-check"></i> Synchronized playback for everyone</li>
+                            <li><i class="fas fa-check"></i> High-quality streaming experience</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Demo Preview -->
+            <div class="demo-section">
+                <div class="demo-card">
+                    <div class="demo-preview">
+                        <div class="demo-screen">
+                            <i class="fas fa-play-circle"></i>
+                            <span>Watch Demo</span>
+                        </div>
+                    </div>
+                    <div class="demo-info">
+                        <h4>See CineSync in Action</h4>
+                        <p>Watch our quick demo to see how easy it is to set up your movie room and start watching with friends in under a minute!</p>
+                        <button class="btn btn-outline">
+                            <i class="fas fa-play"></i>
+                            Play Demo Video
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <div class="about-badge">
+                        <i class="fas fa-heart"></i>
+                        <span>Made with Passion</span>
+                    </div>
+                    <h2 class="section-title">About CineSync</h2>
+                    <p class="about-description">
+                        CineSync was born from a simple yet powerful idea: distance shouldn't stop friends and family from sharing the magic of movies together. In a world where we're increasingly connected digitally but physically apart, we wanted to create a platform that brings back the joy of watching movies with loved ones.
+                    </p>
+                    <p class="about-description">
+                        Built with cutting-edge WebRTC technology and a passion for seamless user experiences, CineSync provides high-quality screen sharing with crystal clear audio and video synchronization. Our platform focuses on simplicity and quality – no complex setups, no hefty downloads, no monthly subscriptions. Just pure movie-watching joy with the people you care about, wherever they are in the world.
+                    </p>
+                    
+                    <div class="about-highlights">
+                        <div class="highlight-item">
+                            <div class="highlight-icon">
+                                <i class="fas fa-rocket"></i>
+                            </div>
+                            <div class="highlight-content">
+                                <h4>Lightning Fast Setup</h4>
+                                <p>Create and join rooms in seconds with our streamlined interface</p>
+                            </div>
+                        </div>
+                        
+                        <div class="highlight-item">
+                            <div class="highlight-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <div class="highlight-content">
+                                <h4>Secure & Private</h4>
+                                <p>End-to-end encrypted connections keep your movie nights completely private</p>
+                            </div>
+                        </div>
+                        
+                        <div class="highlight-item">
+                            <div class="highlight-icon">
+                                <i class="fas fa-globe"></i>
+                            </div>
+                            <div class="highlight-content">
+                                <h4>Global Reach</h4>
+                                <p>Connect with friends and family anywhere in the world with minimal latency</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="about-stats">
+                        <div class="stat-card">
+                            <div class="stat-value">99.9%</div>
+                            <div class="stat-desc">Uptime Reliability</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value">< 100ms</div>
+                            <div class="stat-desc">Average Latency</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value">10+</div>
+                            <div class="stat-desc">Viewers Per Room</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value">4.9★</div>
+                            <div class="stat-desc">User Rating</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="about-visual">
+                    <div class="about-image">
+                        <div class="visual-elements">
+                            <div class="element element-1">
+                                <i class="fas fa-film"></i>
+                            </div>
+                            <div class="element element-2">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="element element-3">
+                                <i class="fas fa-heart"></i>
+                            </div>
+                            <div class="element element-4">
+                                <i class="fas fa-share-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tech-stack">
+                        <h4>Built With Modern Tech</h4>
+                        <div class="tech-items">
+                            <div class="tech-item">
+                                <i class="fab fa-html5"></i>
+                                <span>HTML5</span>
+                            </div>
+                            <div class="tech-item">
+                                <i class="fab fa-css3-alt"></i>
+                                <span>CSS3</span>
+                            </div>
+                            <div class="tech-item">
+                                <i class="fab fa-js-square"></i>
+                                <span>JavaScript</span>
+                            </div>
+                            <div class="tech-item">
+                                <i class="fas fa-server"></i>
+                                <span>WebRTC</span>
+                            </div>
+                            <div class="tech-item">
+                                <i class="fab fa-node-js"></i>
+                                <span>Node.js</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mission Statement -->
+            <div class="mission-section">
+                <div class="mission-content">
+                    <h3>Our Mission</h3>
+                    <blockquote>
+                        "To bridge distances and bring people closer through the shared experience of watching movies together. We believe that every moment of laughter, suspense, and emotion is better when shared with the people you care about."
+                    </blockquote>
+                    <div class="mission-author">
+                        <strong>- Vaibhaw Srivastava, Creator of CineSync</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- All existing modals -->
+    <div id="quickAccessModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Quick Room Setup</h3>
+                <button class="modal-close" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="setup-form">
+                    <div class="input-group">
+                        <label for="hostName">Your Name</label>
+                        <input type="text" id="hostName" placeholder="Enter your display name" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="roomName">Room Name (Optional)</label>
+                        <input type="text" id="roomName" placeholder="e.g., Friday Movie Night">
+                    </div>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="privateRoom" checked>
+                            <span class="checkmark"></span>
+                            Private room (require approval to join)
+                        </label>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button class="btn btn-secondary" id="cancelSetup">Cancel</button>
+                    <button class="btn btn-primary" id="createRoomBtn">
+                        <i class="fas fa-rocket"></i>
+                        Create Room
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="joinModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Join Movie Room</h3>
+                <button class="modal-close" id="closeJoinModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="setup-form">
+                    <div class="input-group">
+                        <label for="guestName">Your Name</label>
+                        <input type="text" id="guestName" placeholder="Enter your display name" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="joinRoomCode">Room Code</label>
+                        <input type="text" id="joinRoomCode" placeholder="Enter 6-character room code" maxlength="6" required>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button class="btn btn-secondary" id="cancelJoin">Cancel</button>
+                    <button class="btn btn-primary" id="joinRoomConfirm">
+                        <i class="fas fa-sign-in-alt"></i>
+                        Join Room
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="loadingSpinner" class="loading-overlay">
+        <div class="spinner">
+            <div class="bounce1"></div>
+            <div class="bounce2"></div>
+            <div class="bounce3"></div>
+        </div>
+        <p>Setting up your movie room...</p>
+    </div>
+
+    <div id="toastContainer" class="toast-container"></div>
+
+
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+
+<script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-app.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+
+  // Your web app's Firebase configuration
+  const firebaseConfig = {
+    apiKey: "AIzaSyC2_QNuA-MuZV1pUdTmPCJk4kNt4CP3I0E",
+    authDomain: "cinesync-93565.firebaseapp.com",
+    projectId: "cinesync-93565",
+    storageBucket: "cinesync-93565.firebasestorage.app",
+    messagingSenderId: "291291421519",
+    appId: "1:291291421519:web:58967f97b04e661d47833a"
+  };
+   // Initialize Firebase
+    firebase.initializeApp(firebaseConfig);
+     // ✅ Attach the database object to the global window scope
+    window.db = firebase.database(); 
+    
+    // Add a quick check to console to confirm initialization
+    console.log("Firebase initialized and window.db set.");
+
+</script>
+
+    <script src="js/utils.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
